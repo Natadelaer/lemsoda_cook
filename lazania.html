@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecipeFocus - Лазанья</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Dela+Gothic+One&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Dela+Gothic+One&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <style>
+        /* Сброс стилей и базовые настройки */
+        :root{
+            --primary-color: #D97706; /* терракотовый */
+            --secondary-color: #A52A2A; /* глубокий красный */
+            --bg-color: #FAF9F6; /* светло-бежевый */
+            --text-dark: #2D3748;
+            --text-light: #718096;
+            --border-light: #E2E8F0;
+            --accent-red: #E74C3C; /* акцентный красный для заголовка */
+        }
+        
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-color);
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Шапка */
+        .header {
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            font-family: "Dela Gothic One", sans-serif;
+            font-style: italic;
+        }
+
+        .menu-button {
+            background: none;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .menu-button:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.2);
+        }
+
+        /* Полноэкранная герой-секция */
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)), 
+                        url('static/img/photo_2025-12-29 7.33.55 PM.jpeg') center/cover no-repeat;
+            color: white;
+            text-align: center;
+            position: relative;
+            margin-top: 0;
+            padding: 0 2rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            z-index: 2;
+        }
+
+        .recipe-title {
+            font-size: 5rem;
+            font-weight: 400;
+            font-family: "Dela Gothic One", sans-serif;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+            color: var(--accent-red);
+        }
+
+        .recipe-subtitle {
+            font-size: 2rem;
+            font-family: "Dela Gothic One", sans-serif;
+            font-weight: 300;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-arrow {
+            width: 30px;
+            height: 30px;
+            border-right: 3px solid white;
+            border-bottom: 3px solid white;
+            transform: rotate(45deg);
+            opacity: 0.8;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        /* Основной контейнер */
+        .main-container {
+            display: grid;
+            grid-template-columns: minmax(30px, 2fr) minmax(200px, 3fr);
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.05);
+            position: relative;
+            top: -50px;
+            z-index: 10;
+        }
+
+        .ingredients-column {
+            padding: 1.5rem 0;
+            background: white;
+            position: sticky;
+            top: 100px;
+            height: fit-content; /* Изменил на fit-content */
+            max-height: calc(100vh - 140px); /* Ограничил максимальную высоту */
+            overflow-y: visible; /* Убрал скролл */
+        }
+
+        .recipe-details {
+            padding: 1.5rem; /* Уменьшил padding */
+            border-radius: 16px; /* Уменьшил скругление */
+            background: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            width: 100%;
+            border: 1px solid var(--border-light);
+        }
+
+        /* Ингредиенты - компактные */
+        .ingredients h2 {
+            color: var(--secondary-color);
+            font-family: "Dela Gothic One", sans-serif;
+            margin-bottom: 1.2rem; /* Уменьшил отступ */
+            font-size: 1.8rem; /* Уменьшил размер */
+            font-weight: 600;
+        }
+
+        .ingredients-list {
+            list-style: none;
+            margin-bottom: 1.5rem;
+            font-family: "Caveat", cursive;
+            font-size: 1.1rem; /* Уменьшил размер */
+            line-height: 1.6; /* Уменьшил высоту строки */
+        }
+
+        .ingredients-list li {
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: flex-start;
+            padding: 0.6rem 0; /* Уменьшил padding */
+            transition: all 0.2s ease;
+            font-family: "Caveat", cursive;
+            min-height: auto;
+        }
+
+        .ingredients-list li:hover {
+            background: rgba(250, 249, 246, 0.5);
+            padding-left: 6px; /* Уменьшил сдвиг */
+            border-radius: 6px;
+        }
+
+        .ingredients-list li:last-child {
+            border-bottom: none;
+        }
+
+        .ingredients-list input[type="checkbox"] {
+            margin-right: 0.8rem; /* Уменьшил отступ */
+            width: 16px; /* Уменьшил размер */
+            height: 16px;
+            cursor: pointer;
+            accent-color: var(--primary-color);
+            margin-top: 2px; /* Уменьшил отступ сверху */
+            flex-shrink: 0;
+        }
+
+        .ingredient-text {
+            font-family: "Caveat", cursive;     
+            font-size: 1.1rem; /* Уменьшил размер текста */
+            line-height: 1.4; /* Уменьшил высоту строки */
+            color: var(--text-dark);
+            font-style: normal;
+        }
+
+        /* Мета-данные - компактные */
+        .recipe-meta {
+            display: flex;
+            justify-content: space-around;
+            padding: 1.2rem 0; /* Уменьшил padding */
+            margin: 1.5rem 0; /* Уменьшил margin */
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .meta-item {
+            text-align: center;
+            flex: 1;
+            padding: 0 0.8rem; /* Уменьшил padding */
+        }
+
+        .meta-item:not(:last-child) {
+            border-right: 1px solid var(--border-light);
+        }
+
+        .meta-icon {
+            font-size: 1.5rem; /* Уменьшил размер иконок */
+            margin-bottom: 0.5rem; /* Уменьшил отступ */
+            color: var(--primary-color);
+        }
+
+        .meta-label {
+            font-size: 0.8rem; /* Уменьшил размер */
+            color: var(--text-light);
+            margin-bottom: 0.2rem; /* Уменьшил отступ */
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .meta-value {
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 1rem; /* Уменьшил размер */
+        }
+
+        /* Правая колонка */
+        .content-column {
+            padding: 2rem 0;
+        }
+
+        /* Секция с картинкой */
+        .image-section {
+            margin-bottom: 3rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .recipe-image {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .recipe-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+            /* Резная рамка - возвращаем старый эффект */
+            --r: 15px; /* radius of circles */
+            mask: 
+                linear-gradient(#000 0 0) no-repeat
+                50%/calc(100% - 2*var(--r)) calc(100% - 2*var(--r)), 
+                radial-gradient(farthest-side,#000 97%,#0000) 
+                0 0/calc(2*var(--r)) calc(2*var(--r)) round;
+        }
+
+        .recipe-image:hover img {
+            transform: scale(1.02);
+        }
+
+        /* Секция с шагами */
+        .steps-section {
+            padding: 2rem 0;
+        }
+
+        .steps-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Пошаговое описание */
+        .instructions h2 {
+            font-family: "Dela Gothic One", sans-serif;
+            margin-bottom: 3rem;
+            font-size: 3rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .steps {
+            counter-reset: step-counter;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Обновленные стили для шагов */
+        .step {
+            display: flex;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+            border: 2px solid transparent;
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .step.active {
+            border-color: var(--primary-color);
+            background: linear-gradient(135deg, #FFF, #FFF9F0);
+            box-shadow: 0 15px 40px rgba(217, 119, 6, 0.15);
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 50px;
+            height: 50px;
+            color: var(--primary-color);
+            border-radius: 50%;
+            border: 2px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-right: 2rem;
+            position: relative;
+            background: white;
+            z-index: 3;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .step.active .step-number {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        .step-number::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+        }
+
+        /* Новая структура контента шага */
+        .step-content {
+            flex: 1;
+            display: flex;
+            gap: 3rem;
+            align-items: flex-start;
+        }
+
+        .step-text {
+            flex: 0 0 70%;
+            padding-right: 1rem;
+        }
+
+        .step-text p {
+            margin-bottom: 1.2rem;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+        }
+
+        .step-text ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .step-text li {
+            margin-bottom: 1rem;
+            position: relative;
+            padding-left: 2rem;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+        }
+
+        .step-text li:before {
+            content: "•";
+            color: var(--primary-color);
+            font-size: 2rem;
+            position: absolute;
+            left: 0;
+            top: -8px;
+        }
+
+        .step-text strong {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .step-text .lifehack {
+            background: linear-gradient(135deg, #FFF9F0, #FFEED9);
+            padding: 1.2rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--primary-color);
+            font-family: 'Caveat', cursive;
+            font-size: 1.3rem;
+            color: var(--secondary-color);
+        }
+
+        .step-image-container {
+            flex: 0 0 30%;
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-start;
+        }
+
+        .step-image {
+            width: 100%;
+            max-width: 280px;
+            height: 200px;
+            border-radius: 16px;
+            object-fit: cover;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .step.active .step-image {
+            transform: scale(1.05);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+        }
+
+        /* Анимация появления при скролле */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Стили для чекбоксов */
+        input[type="checkbox"]:checked + .ingredient-text {
+            text-decoration: line-through;
+            color: var(--text-light);
+            opacity: 0.7;
+        }
+
+        /* Кнопка вверх */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(217, 119, 6, 0.3);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1200px) {
+            .recipe-title {
+                font-size: 4rem;
+            }
+            
+            .main-container {
+                gap: 2rem;
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 2rem;
+                top: -30px;
+            }
+            
+            .ingredients-column {
+                position: relative;
+                height: auto;
+                top: 0;
+            }
+            
+            .recipe-title {
+                font-size: 3.5rem;
+            }
+            
+            .step-content {
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem;
+            }
+
+            .hero-section {
+                height: 80vh;
+                padding: 0 1rem;
+            }
+
+            .recipe-title {
+                font-size: 2.8rem;
+            }
+
+            .recipe-subtitle {
+                font-size: 1.8rem;
+            }
+
+            .main-container {
+                padding: 1.5rem;
+                border-radius: 20px;
+                margin: 0 1rem;
+            }
+
+            .recipe-meta {
+                flex-direction: column;
+                gap: 1.5rem;
+                padding: 1.5rem 0;
+            }
+
+            .meta-item:not(:last-child) {
+                border-right: none;
+                border-bottom: 1px solid var(--border-light);
+                padding-bottom: 1.5rem;
+            }
+
+            /* Адаптация шагов для мобильных */
+            .step {
+                padding: 1.5rem;
+                flex-direction: column;
+            }
+            
+            .step-number {
+                margin-right: 0;
+                margin-bottom: 1.5rem;
+                align-self: flex-start;
+            }
+            
+            .step-content {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            
+            .step-text {
+                flex: 0 0 100%;
+                padding-right: 0;
+            }
+            
+            .step-image-container {
+                flex: 0 0 100%;
+                justify-content: center;
+            }
+            
+            .step-image {
+                max-width: 100%;
+                height: 250px;
+            }
+            
+            /* Резная рамка для мобильных */
+            .recipe-image img {
+                --r: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .recipe-title {
+                font-size: 2.2rem;
+            }
+            
+            .recipe-subtitle {
+                font-size: 1.5rem;
+            }
+            
+            .hero-section {
+                height: 70vh;
+            }
+            
+            .recipe-details {
+                padding: 1.5rem;
+            }
+            
+            .ingredients h2 {
+                font-size: 2rem;
+            }
+            
+            .instructions h2 {
+                font-size: 2.2rem;
+            }
+            
+            .step {
+                padding: 1.2rem;
+                margin-bottom: 2rem;
+            }
+            
+            .step-number {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+            
+            /* Резная рамка для маленьких экранов */
+            .recipe-image img {
+                --r: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <a class="logo" href="index.html">LEMSODA</a>
+        <button class="menu-button">Меню</button>
+    </header>
+
+    <!-- Полноэкранная герой-секция -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="recipe-title">ЛАЗАНЬЯ</h1>
+            <p class="recipe-subtitle">Как приготовить итальянскую кухню и не обосраться</p>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- Основной контент -->
+    <main class="main-container">
+        <!-- Левая колонка - фиксированные ингредиенты -->
+        <aside class="ingredients-column">
+            <div class="recipe-details">
+                <!-- Ингредиенты -->
+                <div class="ingredients">
+                    <h2>Ингредиенты</h2>
+                    <ul class="ingredients-list">
+                        <li>
+                            <input type="checkbox" id="ing1">
+                            <span class="ingredient-text">Чеснок - 2 зубчика</span>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="ing2">
+                            <span class="ingredient-text">Лук репчатый - 1 крупная луковица</span>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="ing3">
+                            <span class="ingredient-text">Фарш мясной (говядина+свинина) - 600 г</span>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="ing4">
+                            <span class="ingredient-text">Соус болоньезе - 800 г</span>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="ing5">
+                            <span class="ingredient-text">Молоко - 750 мл</span>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="ing6">
+                            <span class="ingredient-text">Сливочное масло - 60 г</span>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="ing7">
+                            <span class="ingredient-text">Мука пшеничная - 50 г</span>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="ing8">
+                            <span class="ingredient-text">Листы для лазаньи - 250 г</span>
+                        </li>
+                        <li>
+                            <input type="checkbox" id="ing9">
+                            <span class="ingredient-text">Пармезан - 150 г</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="recipe-meta">
+                    <div class="meta-item">
+                        <div class="meta-icon"><i class="bi bi-clock"></i></div>
+                        <div class="meta-label">Время готовки</div>
+                        <div class="meta-value">1 час 30 мин</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-icon"><i class="bi bi-fire"></i></div>
+                        <div class="meta-label">Сложность</div>
+                        <div class="meta-value">Средняя</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-icon"><i class="bi bi-people"></i></div>
+                        <div class="meta-label">Порции</div>
+                        <div class="meta-value">6-8</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Правая колонка - контент который скроллится -->
+        <section class="content-column">
+            <!-- Секция с картинкой -->
+            <div class="image-section">
+                <div class="recipe-image">
+                    <img src="static/img/a-piece-of-chicken--2000x1200.jpg" alt="Лазанья">
+                </div>
+            </div>
+
+            <!-- Секция с шагами -->
+            <div class="steps-section">
+                <div class="steps-container">
+                    <div class="instructions fade-in">
+                        <h2>Приготовление</h2>
+                        <div class="steps">
+                            <!-- Шаг 1 -->
+                            <div class="step fade-in" id="step1">
+                                <div class="step-number"></div>
+                                <div class="step-content">
+                                    <!-- Текст слева -->
+                                    <div class="step-text">
+                                        <ul>
+                                            <li><p><strong>Подготовка:</strong> Обжариваем измельчённый чеснок до золотистого цвета и появления аромата</li>
+                                            <div class="lifehack">
+                                                ✨ Лайфхак: Разная нарезка чеснока даёт разный вкус. 
+                                                Шинкуем - острый, слайсами - мягко, раздавить - будет яркий взрывной вкус
+                                            </div>
+                                            <li>Добавляем мелко нарезанный лук и обжариваем до прозрачности и золотистого цвета</li>
+                                        </ul>
+                                    </div>
+                                    <!-- Картинка справа -->
+                                    <div class="step-image-container">
+                                        <img src="static/img/IMG_6694.JPG" alt="Обжарка чеснока и лука" class="step-image">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Шаг 2 -->
+                            <div class="step fade-in" id="step2">
+                                <div class="step-number"></div>
+                                <div class="step-content">
+                                    <!-- Текст слева -->
+                                    <div class="step-text">
+                                        <p><strong>Обжариваем фарш:</strong> 
+                                            <ul>
+                                                <li>Добавляем фарш к луку и чесноку. </li>
+                                                <li>Обжариваем на среднем огне до румяной корочки, постоянно разбивая комочки лопаткой. </li>
+                                                <li>Солим и перчим (я еще добавляю острую смесь перцев) по вкусу.</li>
+                                            </ul>
+                                        </p>
+                                    </div>
+                                    <!-- Картинка справа -->
+                                    <div class="step-image-container">
+                                        <img src="static/img/IMG_6696.JPG" alt="Обжарка фарша" class="step-image">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Шаг 3 -->
+                            <div class="step fade-in" id="step3">
+                                <div class="step-number"></div>
+                                <div class="step-content">
+                                    <!-- Текст слева -->
+                                    <div class="step-text">
+                                        <p><strong>Добавляем соус:</strong> К обжаренному фаршу добавляем соус болоньезе (я беру покупной, не гордая). Тщательно перемешиваем и тушим на медленном огне 15-20 минут, чтобы все вкусы соединились. Прикройте крышкой эту историю, иначе грязи много</p>
+                                    </div>
+                                    <!-- Картинка справа -->
+                                    <div class="step-image-container">
+                                        <img src="static/img/IMG_6702.JPG" alt="Добавление соуса" class="step-image">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Шаг 4 -->
+                            <div class="step fade-in" id="step4">
+                                <div class="step-number"></div>
+                                <div class="step-content">
+                                    <!-- Текст слева -->
+                                    <div class="step-text">
+                                        <p><strong>Готовим соус Бешамель:</strong> 
+                                            <ul>
+                                                <li>В отдельной кастрюле растопите сливочное масло на слабом огне, добавьте 2,5 ложки <b>просеянной</b> муки.</li>
+                                                <li>Венчиком мешаем, пока не получится однородная каша.</li>
+                                                <li>Постепенно влейте молоко, постоянно помешивая венчиком, чтобы не было комочков.</li>
+                                                <li>Добавляем мускатный орех. Сыпем так, чтобы после перемешивания его было видно.</li>
+                                                <li>Оставляем томиться и помешиваем для проверки, пока не получится а-ля полежавшая сметана. "Типа густой, но не слишком"</li>
+                                            </ul>   
+                                        </p>
+                                    </div>
+                                    <!-- Картинка справа -->
+                                    <div class="step-image-container">
+                                        <img src="static/img/IMG_6709.JPG" alt="Соус Бешамель" class="step-image">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Шаг 5 -->
+                            <div class="step fade-in" id="step5">
+                                <div class="step-number"></div>
+                                <div class="step-content">
+                                    <!-- Текст слева -->
+                                    <div class="step-text">
+                                        <p><strong>Сборка лазаньи:</strong> 
+                                            <ul>
+                                                <li>Смажьте форму для запекания маслом.</li>
+                                                <li>Размазываем на дно немного Бешамеля</li>
+                                                <li>Кладеп листы лазаньи</li>
+                                                <li>Добавляем мяско. Не жалеем! Много мяса это вкусно</li>
+                                                <li>Пармезанчиком присыпали</li>                                                
+                                                <li>Добавляем соус Бешамель</li>
+                                                <li>Повторяем 3-4 раза</li>
+                                            </ul>
+                                        </p>
+                                    </div>
+                                    <!-- Картинка справа -->
+                                    <div class="step-image-container">
+                                        <img src="static/img/IMG_6712.JPG" alt="Сборка лазаньи" class="step-image">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Шаг 6 -->
+                            <div class="step fade-in" id="step6">
+                                <div class="step-number"></div>
+                                <div class="step-content">
+                                    <!-- Текст слева -->
+                                    <div class="step-text">
+                                        <p><strong>Добавляем сыр:</strong> Как только все собрали - делаем шапочку из пармезана, чтобы прям красиво ✨ </p>
+                                    </div>
+                                    <!-- Картинка справа -->
+                                    <div class="step-image-container">
+                                        <img src="static/img/IMG_6713.JPG" alt="Добавление сыра" class="step-image">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Шаг 7 -->
+                            <div class="step fade-in" id="step7">
+                                <div class="step-number"></div>
+                                <div class="step-content">
+                                    <!-- Текст слева -->
+                                    <div class="step-text">
+                                        <p><strong>Запекание:</strong> Разогрейте духовку до 180°C. Запекайте лазанью 30-40 минут до золотистой корочки. Дайте постоять 10-15 минут перед нарезкой и подачей.</p>
+                                    </div>
+                                    <!-- Картинка справа -->
+                                    <div class="step-image-container">
+                                        <img src="static/img/photo_2025-12-29 7.33.55 PM.jpeg" alt="Готовая лазанья" class="step-image">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Кнопка "Наверх" -->
+    <div class="back-to-top" id="backToTop">
+        <i class="bi bi-chevron-up"></i>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Восстанавливаем состояние чекбоксов из Local Storage
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            checkboxes.forEach(checkbox => {
+                const savedState = localStorage.getItem(checkbox.id);
+                if (savedState === 'true') {
+                    checkbox.checked = true;
+                }
+                
+                checkbox.addEventListener('change', function() {
+                    localStorage.setItem(checkbox.id, checkbox.checked);
+                });
+            });
+
+            // Обработчик кнопки меню
+            document.querySelector('.menu-button').addEventListener('click', function() {
+                alert('Меню навигации будет реализовано позже');
+            });
+
+            // Анимация появления элементов при скролле
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            fadeElements.forEach(element => {
+                observer.observe(element);
+            });
+
+            // Подсветка текущего шага
+            const steps = document.querySelectorAll('.step');
+            const stepsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Убираем активный класс у всех шагов
+                        steps.forEach(step => step.classList.remove('active'));
+                        // Добавляем активный класс текущему шагу
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, {
+                threshold: 0.5,
+                rootMargin: '-20% 0px -30% 0px'
+            });
+
+            steps.forEach(step => {
+                stepsObserver.observe(step);
+            });
+
+            // Кнопка "Наверх"
+            const backToTopBtn = document.getElementById('backToTop');
+            
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopBtn.classList.add('visible');
+                } else {
+                    backToTopBtn.classList.remove('visible');
+                }
+            });
+
+            backToTopBtn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // Добавляем hover-эффекты для элементов
+            document.querySelectorAll('.step').forEach(step => {
+                step.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                step.addEventListener('mouseleave', function() {
+                    if (!this.classList.contains('active')) {
+                        this.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
